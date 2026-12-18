@@ -54,10 +54,11 @@ def get_recommendations(
         f"Extra Notes: {notes or 'None'}"
     )
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         response_format={"type": "json_object"},
         messages=[{"role": "user", "content": prompt}],
     )
+
     return json.loads(response.choices[0].message.content or "{}").get("places", [])
 
 
